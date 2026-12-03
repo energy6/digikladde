@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import webPush from 'web-push';
+import { generateVAPIDKeys } from 'web-push';
 
 const run = (command, args, options = {}) => new Promise((resolve, reject) => {
   const child = spawn(command, args, {
@@ -46,7 +46,7 @@ const getRelayWebPushEnv = () => {
     return {};
   }
 
-  const vapidKeys = webPush.generateVAPIDKeys();
+  const vapidKeys = generateVAPIDKeys();
   console.info('Preview: generated ephemeral Web Push VAPID keys for relay.');
 
   return {
