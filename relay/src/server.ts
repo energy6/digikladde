@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { URL } from 'node:url';
 import { WebSocketServer, type RawData, type WebSocket } from 'ws';
-import webPush from 'web-push';
+import { sendNotification, setVapidDetails } from 'web-push';
 import { relayConfig } from './config.js';
 import { clientEnvelopeSchema, invitationCreateSchema, invitationRedeemSchema, type ClientMessage } from './protocol.js';
 import { consumeInvitation, pruneInvitations, storeInvitation } from './encryptedProtocol.js';
@@ -42,7 +42,7 @@ const webPushEnabled = Boolean(
 );
 
 if (webPushEnabled) {
-  webPush.setVapidDetails(
+  setVapidDetails(
     relayConfig.webPushSubject!,
     relayConfig.webPushPublicKey!,
     relayConfig.webPushPrivateKey!,
@@ -234,7 +234,7 @@ const sendQueuedUpdatePush = async (roomId: string, deviceId: string, messagePay
   if (!subscription) return;
 
   try {
-    await webPush.sendNotification(subscription, JSON.stringify({
+    await sendNotification(subscription, JSON.stringify({
       version: 2,
       roomId,
       ...(messagePayload.push ? { box: messagePayload.push } : {}),

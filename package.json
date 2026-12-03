@@ -4,7 +4,7 @@
   "type": "module",
   "engines": {
     "node": "^26.12.1",
-    "npm": "11.20.0"
+    "npm": "^11.20.0"
   },
   "workspaces": [
     "app",
@@ -29,14 +29,14 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.13.0",
-    "globals": "^17.13.0",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.0"
+    "typescript-eslint": "^8.74.0"
   },
   "overrides": {
     "workbox-build@7.4.1": {
-      "glob": "13.0.6"
+      "glob": "14.0.7"
     }
   },
   "allowScripts": {
